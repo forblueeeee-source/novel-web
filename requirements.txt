@@ -1,6 +1,6 @@
 requests==2.32.3
 beautifulsoup4==4.14.3
-ebooklib==0.18
+ebooklib==0.20
 opencc==1.1.8
 lxml==6.0.2
 tqdm==4.66.5
