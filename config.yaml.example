@@ -1,0 +1,22 @@
+app_name: novel-web
+host: 0.0.0.0
+port: 8000
+log_level: INFO
+
+data_dir: data
+output_dir: data/outputs
+cache_dir: data/cache
+db_path: data/novel.db
+
+job_workers: 4
+chapter_workers: 4
+sse_heartbeat_seconds: 15
+
+request_timeout: 20.0
+request_delay: 0.5
+retries: 3
+retry_backoff: 0.8
+min_paragraphs: 2
+min_chars: 120
+convert_simplified: auto
+use_mirrors: false

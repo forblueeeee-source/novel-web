@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+.pytest_cache/
+.cache/
+.venv/
+env/
+ENV/
+venv/
+.env
+.python-version
+*.egg-info/
+dist/
+build/
+
+# Data and artifacts
+data/
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+# Frontend (novel-web-ui)
+novel-web-ui/node_modules/
+novel-web-ui/dist/
+novel-web-ui/.vite/
+novel-web-ui/.turbo/
+novel-web-ui/.eslintcache
+novel-web-ui/tsconfig.app.tsbuildinfo
+novel-web-ui/vite.log
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/
