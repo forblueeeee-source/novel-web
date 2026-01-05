@@ -29,6 +29,14 @@ class Settings(BaseModel):
     min_chars: int = 120
     convert_simplified: str = Field(default="auto", pattern="^(auto|always|never)$")
     use_mirrors: bool = False
+    allowed_origins: list[str] = [
+        "http://localhost:5173",
+        "http://localhost:5174",
+        "http://localhost:5175",
+        "http://127.0.0.1:5173",
+        "http://127.0.0.1:5174",
+        "http://127.0.0.1:5175",
+    ]
 
     model_config = ConfigDict(extra="ignore")
 
@@ -53,6 +61,10 @@ def load_settings(config_path: Optional[str] = None) -> Settings:
     for field in Settings.model_fields:
         env_key = f"NOVEL_{field.upper()}"
         if env_key in os.environ:
-            env_data[field] = os.environ[env_key]
+            raw_value = os.environ[env_key]
+            if field == "allowed_origins":
+                env_data[field] = [item.strip() for item in raw_value.split(",") if item.strip()]
+            else:
+                env_data[field] = raw_value
     merged = {**yaml_data, **env_data}
     return Settings(**merged)

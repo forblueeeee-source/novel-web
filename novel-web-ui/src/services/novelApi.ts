@@ -10,8 +10,10 @@ import type { StartScrapingParams, TaskProgress, ScrapingTask } from '../types';
  * - baseURL: '/api' 会被 Vite 代理到 http://127.0.0.1:8000
  * - timeout: 30秒
  */
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '/api').replace(/\/+$/, '');
+
 const api = axios.create({
-  baseURL: '/api',
+  baseURL: API_BASE_URL,
   timeout: 30000,
   headers: {
     'Content-Type': 'application/json',

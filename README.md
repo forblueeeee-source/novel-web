@@ -67,6 +67,19 @@ log_level: INFO
 - `data/outputs/` generated EPUB files
 - `data/cache/` chapter cache (SQLite)
 
+## Cloud deployment (frontend + backend)
+
+Frontend and backend can run on different domains; configure them via environment variables instead of localhost defaults.
+
+- Backend (FastAPI):
+  - Command: `python -m novel_web.main`
+  - Environment: `NOVEL_HOST=0.0.0.0`, `NOVEL_PORT=$PORT` (platform provided), and persistent storage mounted to `/data` with `NOVEL_DATA_DIR=/data`, `NOVEL_OUTPUT_DIR=/data/outputs`, `NOVEL_CACHE_DIR=/data/cache`, `NOVEL_DB_PATH=/data/novel.db`.
+  - CORS: set `NOVEL_ALLOWED_ORIGINS=https://your-frontend.example.com` (comma-separated for multiple origins).
+- Frontend (Vite React):
+  - Set `VITE_API_BASE_URL=https://your-backend.example.com/api` before building (`npm run build`).
+  - Deploy `novel-web-ui/dist/` to static hosting (e.g., Vercel/Netlify). If you prefer using `/api` with a proxy, add a rewrite from `/api/*` to your backend.
+- Access: open the frontend URL; it will call the backend via the configured API base instead of localhost.
+
 ## Backend API
 
 Start the server:
