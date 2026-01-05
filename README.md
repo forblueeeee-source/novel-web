@@ -1,5 +1,7 @@
 # Novel EPUB Scraper
 
+Project link: https://github.com/forblueeeee-source/novel-web
+
 This project downloads chapters from supported TOC pages (e.g. ixdzs8.com or m.shuhaige.net) and assembles them into a single EPUB with a table of contents.
 
 ## Setup
